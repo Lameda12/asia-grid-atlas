@@ -30,7 +30,14 @@ export function CountryView({ c, links, names }: { c: Country; links: Interconne
 
       <section>
         <h3>What OpenStreetMap has</h3>
-        {c.coverage ? <CoverageBlock cov={c.coverage} /> : <p><Label kind="No data" /></p>}
+        {c.coverage ? (
+          <CoverageBlock cov={c.coverage} />
+        ) : (
+          <p className="pending">
+            In progress: {c.name}'s OpenStreetMap extract is still being processed. Its lines and plants will appear in the next
+            data update.
+          </p>
+        )}
       </section>
 
       {mine.length > 0 && (

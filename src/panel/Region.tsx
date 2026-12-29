@@ -26,7 +26,10 @@ export function RegionView({ meta, onPick }: { meta: Meta; onPick: (iso: string)
           <tbody>
             {cs.map((c) => (
               <tr key={c.iso} onClick={() => onPick(c.iso)} tabIndex={0} onKeyDown={(e) => e.key === 'Enter' && onPick(c.iso)}>
-                <td>{c.name}</td>
+                <td>
+                  {c.name}
+                  {!c.coverage && <span className="tag-pending">processing</span>}
+                </td>
                 <td className="num">{c.coverage ? fmt0(c.coverage.plants) : '—'}</td>
                 <td className="num">{fmtPct(c.coverage?.plants_capacity_pct)}</td>
                 <td className="num">{c.coverage ? fmtMW(c.coverage.mapped_mw) : '—'}</td>

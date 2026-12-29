@@ -8,6 +8,7 @@ import { FeatureCard } from './panel/FeatureCard'
 import { Filters } from './panel/Filters'
 import { RegionView } from './panel/Region'
 import { Search } from './panel/Search'
+import { StatusBanner } from './panel/Status'
 import type { Meta, SearchRow, Selection, VoltageClass } from './types'
 import { readUrl, writeUrl } from './url'
 
@@ -138,6 +139,7 @@ export function App() {
             </button>
           </div>
         </header>
+        {meta && <StatusBanner meta={meta} />}
         <Search ref={searchRef} names={names} onPick={pickSearch} />
         <nav className="tabs" aria-label="Countries">
           <button className={!cc ? 'on' : ''} onClick={() => pickCountry(null)}>
