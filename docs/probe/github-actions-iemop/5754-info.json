@@ -1,0 +1,40 @@
+{
+ "keys": [
+  "count",
+  "source",
+  "data"
+ ],
+ "count": 2185,
+ "type:count": "int",
+ "type:source": "list",
+ "sample:source": [
+  "L3Zhci93d3cvaHRtbC93cC1jb250ZW50L3VwbG9hZHMvZG93bmxvYWRzL2RhdGEvRElQQ0VSL0RJUENFUl8yMDI2MTIzMDAwMDAuemlw",
+  "L3Zhci93d3cvaHRtbC93cC1jb250ZW50L3VwbG9hZHMvZG93bmxvYWRzL2RhdGEvRElQQ0VSL0RJUENFUl8yMDI2MTIyOTIzMDAuemlw",
+  "L3Zhci93d3cvaHRtbC93cC1jb250ZW50L3VwbG9hZHMvZG93bmxvYWRzL2RhdGEvRElQQ0VSL0RJUENFUl8yMDI2MTIyOTIyMDAuemlw"
+ ],
+ "type:data": "dict",
+ "sample:data": {
+  "L3Zhci93d3cvaHRtbC93cC1jb250ZW50L3VwbG9hZHMvZG93bmxvYWRzL2RhdGEvRElQQ0VSL0RJUENFUl8yMDI2MTIzMDAwMDAuemlw": {
+   "filename": "DIPCER_202612300000.zip",
+   "date": "30 December 2026 00:00"
+  },
+  "L3Zhci93d3cvaHRtbC93cC1jb250ZW50L3VwbG9hZHMvZG93bmxvYWRzL2RhdGEvRElQQ0VSL0RJUENFUl8yMDI2MTIyOTIzMDAuemlw": {
+   "filename": "DIPCER_202612292300.zip",
+   "date": "29 December 2026 23:00"
+  },
+  "L3Zhci93d3cvaHRtbC93cC1jb250ZW50L3VwbG9hZHMvZG93bmxvYWRzL2RhdGEvRElQQ0VSL0RJUENFUl8yMDI2MTIyOTIyMDAuemlw": {
+   "filename": "DIPCER_202612292200.zip",
+   "date": "29 December 2026 22:00"
+  }
+ },
+ "decoded0": "/var/www/html/wp-content/uploads/downloads/data/DIPCER/DIPCER_202612300000.zip",
+ "download": {
+  "url": "https://www.iemop.ph/market-data/dipc-energy-results-raw/?md_file=L3Zhci93d3cvaHRtbC93cC1jb250ZW50L3VwbG9hZHMvZG93bmxvYWRzL2RhdGEvRElQQ0VSL0RJUENFUl8yMDI2MTIzMDAwMDAuemlw",
+  "status": 200,
+  "ctype": "application/octet-stream",
+  "bytes": 161410
+ },
+ "zip": [
+  "DIPCER_202612300000.csv"
+ ]
+}

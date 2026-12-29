@@ -1,0 +1,37 @@
+{
+ "keys": [
+  "count",
+  "source",
+  "data"
+ ],
+ "count": 91,
+ "type:count": "int",
+ "type:source": "list",
+ "sample:source": [
+  "L3Zhci93d3cvaHRtbC93cC1jb250ZW50L3VwbG9hZHMvZG93bmxvYWRzL2RhdGEvUlRESFMvUlRESFNfMjAyNjEyMjkuY3N2",
+  "L3Zhci93d3cvaHRtbC93cC1jb250ZW50L3VwbG9hZHMvZG93bmxvYWRzL2RhdGEvUlRESFMvUlRESFNfMjAyNjEyMjguY3N2",
+  "L3Zhci93d3cvaHRtbC93cC1jb250ZW50L3VwbG9hZHMvZG93bmxvYWRzL2RhdGEvUlRESFMvUlRESFNfMjAyNjEyMjcuY3N2"
+ ],
+ "type:data": "dict",
+ "sample:data": {
+  "L3Zhci93d3cvaHRtbC93cC1jb250ZW50L3VwbG9hZHMvZG93bmxvYWRzL2RhdGEvUlRESFMvUlRESFNfMjAyNjEyMjkuY3N2": {
+   "filename": "RTDHS_20261229.csv",
+   "date": "29 December 2026 00:00"
+  },
+  "L3Zhci93d3cvaHRtbC93cC1jb250ZW50L3VwbG9hZHMvZG93bmxvYWRzL2RhdGEvUlRESFMvUlRESFNfMjAyNjEyMjguY3N2": {
+   "filename": "RTDHS_20261228.csv",
+   "date": "28 December 2026 00:00"
+  },
+  "L3Zhci93d3cvaHRtbC93cC1jb250ZW50L3VwbG9hZHMvZG93bmxvYWRzL2RhdGEvUlRESFMvUlRESFNfMjAyNjEyMjcuY3N2": {
+   "filename": "RTDHS_20261227.csv",
+   "date": "27 December 2026 00:00"
+  }
+ },
+ "decoded0": "/var/www/html/wp-content/uploads/downloads/data/RTDHS/RTDHS_20261229.csv",
+ "download": {
+  "url": "https://www.iemop.ph/market-data/rtd-hvdc-schedules/?md_file=L3Zhci93d3cvaHRtbC93cC1jb250ZW50L3VwbG9hZHMvZG93bmxvYWRzL2RhdGEvUlRESFMvUlRESFNfMjAyNjEyMjkuY3N2",
+  "status": 200,
+  "ctype": "application/octet-stream",
+  "bytes": 42158
+ }
+}

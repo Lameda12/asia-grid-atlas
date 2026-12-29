@@ -1,0 +1,20 @@
+# Decisions log
+
+Routine decisions made without asking. Newest last.
+
+| # | Date | Decision | Why |
+|---|---|---|---|
+| 1 | 2026-12-29 | Python deps in a project `.venv` (osmium 4.4, shapely 2.2, pytest); tippecanoe 2.79 via Homebrew. | System Python is externally managed (PEP 668). |
+| 2 | 2026-12-29 | Extractor rewritten as one module (`pipeline/osm/extract.py`) using pyosmium's area assembler, following the pass structure of uk-grid-atlas' extractors (MIT). | Needed cables, untagged lines, substations, site relations and boundaries in one tool; per-file output cached in `data/work/`. |
+| 3 | 2026-12-29 | `power=minor_line` excluded. | Distribution, not transmission. |
+| 4 | 2026-12-29 | Voltage: split on `;` and `/`, take max; `kV` suffix honoured; a bare number <1000 is accepted only if it is on the standard kV ladder (e.g. `115` → 115 kV), else unparsed. | Avoids guessing while recovering common mistags. |
+| 5 | 2026-12-29 | Voltage classes: 500+, 220–499, 110–219, 66–109, <66, unknown. | Matches Asian ladders (500/275/230/220 · 150/138/132/115/110 · 70/69/66). |
+| 6 | 2026-12-29 | Capacity parsed only with a unit (W/kW/MW/GW, optional `p`). Bare numbers and `yes` → null. `1,200 MW` = 1200; `1,5 MW` = 1.5. | Never guess; null ≠ 0. |
+| 7 | 2026-12-29 | Line → country by length-weighted majority of segment midpoints; endpoints and midpoints also recorded as "touched" for cross-border detection. Points/lines outside all polygons snap to nearest scope country within 1° (offshore), else dropped. | Simple, deterministic, handles offshore plants and cables. |
+| 8 | 2026-12-29 | Boundary per ISO code = largest assembled polygon across all files. | Clipped neighbour boundaries fail to assemble or are smaller. |
+| 9 | 2026-12-29 | Dedup key (OSM type, id), first occurrence wins. | Geofabrik files overlap at borders. |
+| 10 | 2026-12-29 | KH threshold stays 110 kV (histogram: 100 % of tagged km is 110–230 kV). | Prompt default. |
+| 11 | 2026-12-29 | Created private repo `Lameda12/asia-grid-atlas` to probe feeds from GitHub's network. | GitHub-side reachability decides adapter viability. |
+| 12 | 2026-12-29 | Probing uses stdlib `urllib` with default SSL context (verification on). | Matches the "keep TLS on" rule; showed IEMOP does not need `verify=False`. |
+| 13 | 2026-12-29 | Annual fallback source: Ember yearly CSV (no key). | API needs a key; CSV is public, CC BY 4.0. |
+| 14 | 2026-12-29 | Singapore `Solar` series ignored. | It is byte-identical to `Demand` — a source defect. |
