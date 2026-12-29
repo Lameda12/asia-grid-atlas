@@ -9,8 +9,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/probe_feeds.py github-actions
+      - run: python3 scripts/probe_iemop.py || true
       - run: curl -s https://ipinfo.io/json | grep -E '"(country|org)"' || true
       - uses: actions/upload-artifact@v4
         with:
           name: probe
-          path: docs/probe/github-actions
+          path: |
+            docs/probe/github-actions
+            docs/probe/github-actions-iemop

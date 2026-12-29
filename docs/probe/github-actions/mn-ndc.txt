@@ -1,0 +1,11 @@
+{"url": "https://disnews.energy.mn/convertt.php", "method": "GET", "status": 200, "bytes": 184, "ctype": "text/html; charset=UTF-8", "seconds": 0.84}
+
+		
+{"date":"2026-12-30 02:00:00","syssum":"1533.1","dts":1203.4,"sumnar":-0.4,"sumsalhit":60.9,"energyimport":"221.8","t":"-23.3","Songino":-48.1,"Taishir":"-23.3"}
+
+		
+
+
+
+
+	
