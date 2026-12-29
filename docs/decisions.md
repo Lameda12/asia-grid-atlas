@@ -18,3 +18,4 @@ Routine decisions made without asking. Newest last.
 | 12 | 2026-12-29 | Probing uses stdlib `urllib` with default SSL context (verification on). | Matches the "keep TLS on" rule; showed IEMOP does not need `verify=False`. |
 | 13 | 2026-12-29 | Annual fallback source: Ember yearly CSV (no key). | API needs a key; CSV is public, CC BY 4.0. |
 | 14 | 2026-12-29 | Singapore `Solar` series ignored. | It is byte-identical to `Demand` — a source defect. |
+| 15 | 2026-12-30 | Repo made public (approved); code licensed MIT; README written. | Needed for GitHub Pages. |
