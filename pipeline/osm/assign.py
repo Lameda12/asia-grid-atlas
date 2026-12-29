@@ -39,6 +39,79 @@ def pick_boundaries(per_file: list[dict], scope: set[str]) -> dict:
     return best
 
 
+def polygonize_boundaries(per_file_raw: list[dict], scope: set[str]) -> tuple[dict, dict]:
+    """Union each scope country's boundary member ways across files and
+    polygonize. Returns ({iso: {wkt, area, rel, name}}, {iso: status})."""
+    from shapely import polygonize, unary_union
+    from shapely.geometry import LineString, MultiPolygon, Polygon
+
+    merged: dict[str, dict] = {}
+    for raw in per_file_raw:
+        for iso, rec in raw.items():
+            if iso not in scope:
+                continue
+            m = merged.setdefault(iso, {"rel": rec["rel"], "name": rec["name"], "ways": {}, "n_ways": rec["n_ways"]})
+            m["n_ways"] = max(m["n_ways"], rec["n_ways"])
+            m["ways"].update(rec["ways"])
+    out, status = {}, {}
+    for iso, m in merged.items():
+        outer = [LineString(w["g"]) for w in m["ways"].values() if w["role"] != "inner"]
+        inner = [LineString(w["g"]) for w in m["ways"].values() if w["role"] == "inner"]
+        if not outer:
+            status[iso] = "no ways"
+            continue
+        merged_outer, gaps = close_gaps(outer)
+        polys = list(polygonize([merged_outer]).geoms)
+        holes = list(polygonize([unary_union(inner)]).geoms) if inner else []
+        if not polys:
+            status[iso] = f"no closed rings ({len(m['ways'])}/{m['n_ways']} ways)"
+            continue
+        # Nested rings from polygonize: keep the outermost shells only.
+        shell = unary_union(polys)
+        if holes:
+            shell = shell.difference(unary_union(holes))
+        if isinstance(shell, Polygon):
+            shell = MultiPolygon([shell])
+        out[iso] = {"rel": m["rel"], "name": m["name"], "wkt": shell.wkt, "area": shell.area}
+        status[iso] = f"ok ({len(m['ways'])}/{m['n_ways']} ways" + (f", {gaps} gap(s) closed)" if gaps else ")")
+    return out, status
+
+
+MAX_GAP_DEG = 1.0
+
+
+def close_gaps(lines):
+    """Boundary ways that lie entirely at sea are often in no Geofabrik extract
+    (e.g. the straight maritime segment at 4.38°N in the PH boundary). Join the
+    dangling endpoints of the merged linework pairwise with straight segments,
+    nearest first, within MAX_GAP_DEG. Returns (linework, gaps_closed)."""
+    from shapely.geometry import LineString, Point
+    from shapely.ops import linemerge, unary_union
+
+    merged = linemerge(unary_union(lines))
+    parts = list(getattr(merged, "geoms", [merged]))
+    ends = []
+    for g in parts:
+        if not g.is_ring:
+            ends += [g.coords[0], g.coords[-1]]
+    added = []
+    while len(ends) >= 2:
+        best = None
+        for i in range(len(ends)):
+            for j in range(i + 1, len(ends)):
+                d = Point(ends[i]).distance(Point(ends[j]))
+                if d > 0 and (best is None or d < best[0]):
+                    best = (d, i, j)
+        if best is None or best[0] > MAX_GAP_DEG:
+            break
+        _, i, j = best
+        added.append(LineString([ends[i], ends[j]]))
+        ends = [e for k, e in enumerate(ends) if k not in (i, j)]
+    if not added:
+        return merged, 0
+    return unary_union(parts + added), len(added)
+
+
 class Assigner:
     def __init__(self, boundaries: dict[str, dict]):
         self.isos = list(boundaries)

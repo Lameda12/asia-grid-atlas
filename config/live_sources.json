@@ -1,0 +1,8 @@
+{
+  "_doc": "Live-feed status per country, from the Phase 0 probe (docs/findings.md). status: planned | live | unavailable | none. Adapters arrive in Phase 2.",
+  "PH": {"status": "planned", "label": "Scheduled", "source": "IEMOP market reports", "source_url": "https://www.iemop.ph/market-data/dipc-energy-results-raw/", "metrics": ["regional scheduled generation", "HVDC flows"]},
+  "TH": {"status": "planned", "label": "Measured", "source": "EGAT system generation", "source_url": "https://www.sothailand.com/sysgen/", "metrics": ["total generation"]},
+  "SG": {"status": "planned", "label": "Measured", "source": "EMC Singapore", "source_url": "https://www.emcsg.com/", "metrics": ["demand (published up to yesterday)"]},
+  "MY": {"status": "unavailable", "source": "GSO (Grid System Operator)", "source_url": "https://www.gso.org.my/", "reason": "The operator's site blocks requests from outside Malaysia (Cloudflare 403). This project does not use proxies."},
+  "VN": {"status": "unavailable", "source": "NLDC / EVN", "source_url": "https://www.nldc.evn.vn/", "reason": "The operator's server does not accept connections from outside Vietnam."}
+}

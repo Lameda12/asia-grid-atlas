@@ -14,7 +14,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from assign import Assigner, dedupe, line_km, pick_boundaries  # noqa: E402
+from assign import Assigner, dedupe, line_km, pick_boundaries, polygonize_boundaries  # noqa: E402
 from parse import parse_capacity_mw, parse_voltage, voltage_class  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -34,17 +34,38 @@ def fuel_of(tags: dict) -> str:
 def main(work_dirs: list[str], scope: set[str] | None = None) -> None:
     cfg = {c["iso"]: c for c in CONFIG}
     scope = scope or set(cfg)
-    lines, points, bounds = [], [], []
+    lines, points, bounds, raws = [], [], [], []
     for d in work_dirs:
         f = json.loads((Path(d) / "features.json").read_text())
         lines += f["lines"]
         points += f["points"]
         bounds.append(json.loads((Path(d) / "boundaries.json").read_text()))
+        bw = Path(d) / "boundary_ways.json"
+        if bw.exists():
+            raws.append(json.loads(bw.read_text()))
     lines, dl = dedupe(lines)
     points, dp = dedupe(points)
     boundaries = pick_boundaries(bounds, scope)
+    poly, status = polygonize_boundaries(raws, scope)
+    print("boundary linework:", status)
+    for iso, rec in poly.items():
+        # Prefer the assembled area when it exists (it handles inner rings
+        # exactly); fall back to the cross-file polygonized linework.
+        if iso not in boundaries:
+            boundaries[iso] = rec
+    missing = scope - set(boundaries)
+    if missing:
+        print("WARNING: no boundary for", sorted(missing))
     print(f"dedupe: {dl} line dupes, {dp} point dupes; boundaries: {sorted(boundaries)}")
     A = Assigner(boundaries)
+    from shapely import wkt as _wkt
+    bounds_out = {}
+    for iso, rec in boundaries.items():
+        g = _wkt.loads(rec["wkt"])
+        # Antimeridian is not an issue for this region; plain bbox.
+        bounds_out[iso] = [round(v, 3) for v in g.bounds]
+    (ROOT / "data" / "build").mkdir(parents=True, exist_ok=True)
+    (ROOT / "data" / "build" / "bounds.json").write_text(json.dumps(bounds_out))
 
     out_lines, out_plants, out_subs = [], [], []
     hist: dict[str, Counter] = defaultdict(Counter)  # iso -> kV -> km

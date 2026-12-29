@@ -1,13 +1,13 @@
 {
   "_doc": "One entry per country. Adding a country = adding an entry. min_kv: lowest voltage shown by default; see docs/decisions.md for any value other than 110.",
   "countries": [
-    {"iso": "BN", "name": "Brunei", "release": "1.0", "pbf": ["asia/malaysia-singapore-brunei"], "tz": "Asia/Brunei", "hz": 50, "min_kv": 110},
+    {"iso": "BN", "name": "Brunei", "release": "1.0", "pbf": ["asia/malaysia-singapore-brunei"], "tz": "Asia/Brunei", "hz": 50, "min_kv": 66},
     {"iso": "KH", "name": "Cambodia", "release": "1.0", "pbf": ["asia/cambodia"], "tz": "Asia/Phnom_Penh", "hz": 50, "min_kv": 110},
     {"iso": "ID", "name": "Indonesia", "release": "1.0", "pbf": ["asia/indonesia"], "tz": "Asia/Jakarta", "hz": 50, "min_kv": 110},
     {"iso": "LA", "name": "Laos", "release": "1.0", "pbf": ["asia/laos"], "tz": "Asia/Vientiane", "hz": 50, "min_kv": 110},
     {"iso": "MY", "name": "Malaysia", "release": "1.0", "pbf": ["asia/malaysia-singapore-brunei"], "tz": "Asia/Kuala_Lumpur", "hz": 50, "min_kv": 110},
     {"iso": "MM", "name": "Myanmar", "release": "1.0", "pbf": ["asia/myanmar"], "tz": "Asia/Yangon", "hz": 50, "min_kv": 110},
-    {"iso": "PH", "name": "Philippines", "release": "1.0", "pbf": ["asia/philippines"], "tz": "Asia/Manila", "hz": 60, "min_kv": 110},
+    {"iso": "PH", "name": "Philippines", "release": "1.0", "pbf": ["asia/philippines"], "tz": "Asia/Manila", "hz": 60, "min_kv": 66},
     {"iso": "SG", "name": "Singapore", "release": "1.0", "pbf": ["asia/malaysia-singapore-brunei"], "tz": "Asia/Singapore", "hz": 50, "min_kv": 110},
     {"iso": "TH", "name": "Thailand", "release": "1.0", "pbf": ["asia/thailand"], "tz": "Asia/Bangkok", "hz": 50, "min_kv": 110},
     {"iso": "TL", "name": "Timor-Leste", "release": "1.0", "pbf": ["asia/indonesia"], "tz": "Asia/Dili", "hz": 50, "min_kv": 110},

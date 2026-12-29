@@ -48,9 +48,16 @@ def extract(pbf: str, out_dir: str) -> dict:
     site_rels = []
     site_ways: set[int] = set()
     site_nodes: set[int] = set()
+    bnd_rels: dict[str, dict] = {}  # iso -> {rel, name, ways:{id: role}}
     for r in osmium.FileProcessor(pbf, osmium.osm.RELATION).with_filter(
-        osmium.filter.KeyFilter("power")
+        osmium.filter.KeyFilter("power", "boundary")
     ):
+        if r.tags.get("boundary") == "administrative" and r.tags.get("admin_level") == "2":
+            iso = r.tags.get("ISO3166-1:alpha2") or r.tags.get("ISO3166-1")
+            if iso:
+                bnd_rels[iso] = {"rel": r.id, "name": r.tags.get("name:en") or r.tags.get("name"),
+                                 "ways": {m.ref: m.role for m in r.members if m.type == "w"}}
+            continue
         if r.tags.get("power") not in POINT_POWER:
             continue
         if r.tags.get("type") in ("multipolygon", "boundary"):
@@ -131,14 +138,20 @@ def extract(pbf: str, out_dir: str) -> dict:
 
     # Site-relation members are often untagged, so pass 2 (KeyFilter) misses
     # them. Resolve the remainder in a targeted pass.
+    bnd_way_ids = {w for b in bnd_rels.values() for w in b["ways"]}
+    bnd_coords: dict[int, list] = {}
     missing_w = site_ways - way_centroid.keys()
     missing_n = site_nodes - node_loc.keys()
-    if missing_w or missing_n:
+    if missing_w or missing_n or bnd_way_ids:
         fp3 = osmium.FileProcessor(pbf, osmium.osm.NODE | osmium.osm.WAY).with_locations()
         for obj in fp3:
             if obj.is_node() and obj.id in missing_n:
                 node_loc[obj.id] = (obj.lon, obj.lat)
-            elif obj.is_way() and obj.id in missing_w:
+            elif obj.is_way() and obj.id in bnd_way_ids:
+                cs = [(round(n.lon, 7), round(n.lat, 7)) for n in obj.nodes if n.location.valid()]
+                if len(cs) == len(obj.nodes) and len(cs) >= 2:
+                    bnd_coords[obj.id] = cs
+            if obj.is_way() and obj.id in missing_w:
                 xs = [(n.lon, n.lat) for n in obj.nodes if n.location.valid()]
                 if xs:
                     way_centroid[obj.id] = (
@@ -158,6 +171,13 @@ def extract(pbf: str, out_dir: str) -> dict:
 
     (out / "features.json").write_text(json.dumps({"source": Path(pbf).name, "lines": lines, "points": points}))
     (out / "boundaries.json").write_text(json.dumps(boundaries))
+    # Raw boundary linework: build.py unions ways across files and polygonizes,
+    # so a boundary clipped in one extract is completed from a neighbour's.
+    raw = {iso: {"rel": b["rel"], "name": b["name"],
+                 "ways": {str(w): {"role": role, "g": bnd_coords[w]} for w, role in b["ways"].items() if w in bnd_coords},
+                 "n_ways": len(b["ways"])}
+           for iso, b in bnd_rels.items()}
+    (out / "boundary_ways.json").write_text(json.dumps(raw))
     stats = {
         "file": Path(pbf).name, "lines": len(lines), "points": len(points),
         "boundaries": sorted(boundaries), "seconds": round(time.time() - t0, 1),

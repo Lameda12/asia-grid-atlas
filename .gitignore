@@ -6,3 +6,6 @@ data/build/
 dist/
 __pycache__/
 .DS_Store
+public/data/
+data/release/
+docs/img/smoke/

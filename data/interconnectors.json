@@ -1,0 +1,76 @@
+{
+ "_doc": "Hand-curated links. Each rating needs a source URL; without one, mw stays null. 'osm' lists way ids used to match lines detected by the pipeline. Links detected but not listed here still appear, unnamed and unrated.",
+ "links": [
+  {
+   "id": "th-my-hvdc",
+   "name": "HVDC Thailand–Malaysia (Khlong Ngae – Gurun)",
+   "countries": [
+    "TH",
+    "MY"
+   ],
+   "kind": "hvdc",
+   "kv": 300,
+   "mw": 300,
+   "mw_source": "https://en.wikipedia.org/wiki/HVDC_Thailand%E2%80%93Malaysia",
+   "osm": [
+    "w250878579"
+   ]
+  },
+  {
+   "id": "ph-leyte-luzon-hvdc",
+   "name": "HVDC Leyte–Luzon",
+   "countries": [
+    "PH"
+   ],
+   "regions": [
+    "Visayas",
+    "Luzon"
+   ],
+   "kind": "hvdc",
+   "kv": 350,
+   "mw": 440,
+   "mw_source": "https://en.wikipedia.org/wiki/HVDC_Leyte%E2%80%93Luzon",
+   "iemop": "VISLUZ1",
+   "osm": [
+    "w151018428",
+    "w151018431",
+    "w441607332",
+    "w441607409",
+    "w462132095",
+    "w462132096",
+    "w462132100",
+    "w1006176982"
+   ]
+  },
+  {
+   "id": "ph-mvip-hvdc",
+   "name": "Mindanao–Visayas Interconnection (MVIP)",
+   "countries": [
+    "PH"
+   ],
+   "regions": [
+    "Mindanao",
+    "Visayas"
+   ],
+   "kind": "hvdc",
+   "kv": 350,
+   "mw": 450,
+   "mw_source": "https://en.wikipedia.org/wiki/National_Grid_Corporation_of_the_Philippines",
+   "iemop": "MINVIS1",
+   "osm": [
+    "w905271180",
+    "w905271181",
+    "w905271182",
+    "w905271183",
+    "w905271184",
+    "w961071810",
+    "w961367988",
+    "w961367989",
+    "w961367990",
+    "w976662946",
+    "w976662947",
+    "w1076672675"
+   ]
+  }
+ ]
+}

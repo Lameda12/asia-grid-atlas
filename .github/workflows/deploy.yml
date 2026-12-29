@@ -1,0 +1,52 @@
+name: Deploy site
+
+# The OSM build needs ~3.4 GB of extracts, so it runs locally (pipeline/).
+# Its outputs are published as a GitHub release (tag data-YYYYMMDD) and pulled
+# in here, which keeps binary tiles out of main's history.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Fetch latest data release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(gh release list --limit 50 --json tagName -q '[.[] | select(.tagName | startswith("data-"))][0].tagName')
+          echo "data release: $tag"
+          mkdir -p public/data
+          gh release download "$tag" --dir public/data --pattern 'grid.pmtiles' --pattern 'meta.json' --pattern 'search.json'
+          ls -la public/data
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
