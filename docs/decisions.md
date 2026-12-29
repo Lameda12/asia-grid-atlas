@@ -26,3 +26,4 @@ Routine decisions made without asking. Newest last.
 | 20 | 2026-12-30 | MapLibre 5 (not 6). | v6 ships a separate 500 KB worker; v5's single bundle keeps first load under 500 KB. |
 | 21 | 2026-12-30 | Site data published as GitHub releases (`data-*`), pulled by the deploy workflow; not committed to main. | Keeps main history small; release also hosts the ODbL download. |
 | 22 | 2026-12-30 | Interconnectors: 3 curated (TH–MY HVDC 300 MW, Leyte–Luzon HVDC 440 MW, MVIP 450 MW, each with source); all other border crossings listed unnamed and unrated. | Prompt rule 7. |
+| 23 | 2026-12-30 | ID stays at 110 kV (150/275/500 kV = 88% of km; 70 kV = 8%, toggleable). TL: all mapped lines are 150 kV. Indonesia's Geofabrik extract does contain Timor-Leste and its full boundary (35/35 ways). | Histograms. |

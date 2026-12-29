@@ -7,16 +7,16 @@ A static web map of the power grids of Southeast Asia: transmission lines, subma
 
 **Release 1.0** covers ASEAN: Brunei, Cambodia, Indonesia, Laos, Malaysia, Myanmar, the Philippines, Singapore, Thailand, Timor-Leste and Vietnam. **Release 1.1** adds Central Asia and the Caucasus (Kazakhstan, Kyrgyzstan, Tajikistan, Turkmenistan, Uzbekistan, Azerbaijan, Armenia, Georgia) and Mongolia, using the same code.
 
-> **Still being built.** This is the road to v1.0, not a finished product. The extraction pipeline works, and the probes have shown which feeds can be reached. The web map is being built now and hasn't been deployed. Expect breaking changes, missing countries and rough edges until `v1.0.0` is tagged.
+> **Still being built.** This is the road to v1.0, not a finished product. The static map of all 11 countries is live at **https://lameda12.github.io/asia-grid-atlas/**. Live numbers, HVDC flow particles and the 24-hour replay come in the next phase. Expect rough edges until `v1.0.0` is tagged.
 
 ![Preview of mapped transmission lines and plants in Myanmar, Laos, Cambodia, Peninsular Malaysia, Singapore, Brunei and Sabah/Sarawak](docs/img/preview.png)
 
-<sub>A preview render of the countries extracted so far, straight from OSM tags (`scripts/render_preview.py`). Line weight follows voltage. Filled plants have a mapped capacity, hollow ones don't. Thailand, Vietnam, the Philippines and Indonesia are still downloading. This isn't the web UI.</sub>
+<sub>A preview render of the countries extracted so far, straight from OSM tags (`scripts/render_preview.py`). Line weight follows voltage. Filled plants have a mapped capacity, hollow ones don't. It shows only the first countries extracted. This isn't the web UI.</sub>
 
 ### Progress
 
 - [x] Phase 0: reference review, live-feed probes, OSM pipeline on Cambodia ([findings](docs/findings.md))
-- [ ] Phase 1: static map of all 11 countries on GitHub Pages
+- [x] Phase 1: static map of all 11 countries on GitHub Pages
 - [ ] Phase 2: live adapters, hourly snapshots, country panel, HVDC particles, 24-hour scrubber
 - [ ] Phase 3: release checks, `v1.0.0`
 - [ ] Phase 4: Central Asia, the Caucasus and Mongolia (`v1.1.0`)
