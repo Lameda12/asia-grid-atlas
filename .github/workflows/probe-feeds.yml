@@ -1,0 +1,16 @@
+name: Probe feeds (Phase 0)
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/probe_feeds.py github-actions
+      - run: curl -s https://ipinfo.io/json | grep -E '"(country|org)"' || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: probe
+          path: docs/probe/github-actions

@@ -1,0 +1,8 @@
+.venv/
+node_modules/
+data/raw/
+data/work/
+data/build/
+dist/
+__pycache__/
+.DS_Store

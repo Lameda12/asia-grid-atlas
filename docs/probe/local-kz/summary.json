@@ -1,0 +1,91 @@
+{
+ "runner": "local-kz",
+ "at": "2026-12-29T19:08:24.130928+00:00",
+ "results": {
+  "gso-gen": {
+   "url": "https://www.gso.org.my/SystemData/CurrentGen.aspx/GetChartDataSource",
+   "method": "POST",
+   "status": 403,
+   "bytes": 4547,
+   "ctype": "text/html; charset=UTF-8",
+   "seconds": 0.31
+  },
+  "gso-demand": {
+   "url": "https://www.gso.org.my/SystemData/SystemDemand.aspx/GetChartDataSource",
+   "method": "POST",
+   "status": 403,
+   "bytes": 4547,
+   "ctype": "text/html; charset=UTF-8",
+   "seconds": 0.1
+  },
+  "gso-tie-PLTG": {
+   "url": "https://www.gso.org.my/SystemData/TieLine.aspx/GetChartDataSource",
+   "method": "POST",
+   "status": 403,
+   "bytes": 4547,
+   "ctype": "text/html; charset=UTF-8",
+   "seconds": 0.06
+  },
+  "gso-tie-EGAT": {
+   "url": "https://www.gso.org.my/SystemData/TieLine.aspx/GetChartDataSource",
+   "method": "POST",
+   "status": 403,
+   "bytes": 4547,
+   "ctype": "text/html; charset=UTF-8",
+   "seconds": 0.06
+  },
+  "gso-tie-HVDC": {
+   "url": "https://www.gso.org.my/SystemData/TieLine.aspx/GetChartDataSource",
+   "method": "POST",
+   "status": 403,
+   "bytes": 4547,
+   "ctype": "text/html; charset=UTF-8",
+   "seconds": 0.1
+  },
+  "iemop-5754": {
+   "url": "https://www.iemop.ph/wp-admin/admin-ajax.php",
+   "method": "POST",
+   "status": null,
+   "error": "TimeoutError('timed out')",
+   "seconds": 47.47
+  },
+  "iemop-5770": {
+   "url": "https://www.iemop.ph/wp-admin/admin-ajax.php",
+   "method": "POST",
+   "status": null,
+   "error": "TimeoutError('timed out')",
+   "seconds": 45.0
+  },
+  "th-sysgen": {
+   "url": "https://www.sothailand.com/sysgen/ws/sysgen/actual",
+   "method": "POST",
+   "status": 200,
+   "bytes": 123,
+   "ctype": "text/html;charset=UTF-8",
+   "seconds": 3.96
+  },
+  "vn-demand": {
+   "url": "https://www.nldc.evn.vn/api/services/app/Pages/GetChartPhuTaiVM",
+   "method": "GET",
+   "status": null,
+   "error": "TimeoutError('timed out')",
+   "seconds": 45.0
+  },
+  "sg-emc": {
+   "url": "https://www.home.emcsg.com/api/DataSync/Get?value=14&fromDate=2026-12-30&toDate=2026-12-30",
+   "method": "GET",
+   "status": 200,
+   "bytes": 19221,
+   "ctype": "application/json; charset=utf-8",
+   "seconds": 1.27
+  },
+  "mn-ndc": {
+   "url": "https://disnews.energy.mn/convertt.php",
+   "method": "GET",
+   "status": 200,
+   "bytes": 184,
+   "ctype": "text/html; charset=UTF-8",
+   "seconds": 1.6
+  }
+ }
+}
