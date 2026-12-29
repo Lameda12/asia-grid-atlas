@@ -1,10 +1,25 @@
 # Asia Grid Atlas
 
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](LICENSE)
+![status: v1 in progress](https://img.shields.io/badge/status-v1%20in%20progress-orange.svg)
+
 A static web map of the power grids of Southeast Asia: transmission lines, submarine cables, substations and power plants from OpenStreetMap, plus live numbers from the few grid operators that publish them.
 
 **Release 1.0** covers ASEAN: Brunei, Cambodia, Indonesia, Laos, Malaysia, Myanmar, the Philippines, Singapore, Thailand, Timor-Leste and Vietnam. **Release 1.1** adds Central Asia and the Caucasus (Kazakhstan, Kyrgyzstan, Tajikistan, Turkmenistan, Uzbekistan, Azerbaijan, Armenia, Georgia) and Mongolia, using the same code.
 
-> Status: Phase 1 (static map) in progress. Nothing is deployed yet.
+> **Still being built.** This is the road to v1.0, not a finished product. The extraction pipeline works, and the probes have shown which feeds can be reached. The web map is being built now and hasn't been deployed. Expect breaking changes, missing countries and rough edges until `v1.0.0` is tagged.
+
+![Preview of mapped transmission lines and plants in Myanmar, Laos, Cambodia, Peninsular Malaysia, Singapore, Brunei and Sabah/Sarawak](docs/img/preview.png)
+
+<sub>A preview render of the countries extracted so far, straight from OSM tags (`scripts/render_preview.py`). Line weight follows voltage. Filled plants have a mapped capacity, hollow ones don't. Thailand, Vietnam, the Philippines and Indonesia are still downloading. This isn't the web UI.</sub>
+
+### Progress
+
+- [x] Phase 0: reference review, live-feed probes, OSM pipeline on Cambodia ([findings](docs/findings.md))
+- [ ] Phase 1: static map of all 11 countries on GitHub Pages
+- [ ] Phase 2: live adapters, hourly snapshots, country panel, HVDC particles, 24-hour scrubber
+- [ ] Phase 3: release checks, `v1.0.0`
+- [ ] Phase 4: Central Asia, the Caucasus and Mongolia (`v1.1.0`)
 
 ## The rule
 
@@ -86,7 +101,8 @@ Adding a country should mean adding one entry to `config/countries.json` and not
 
 ## Licences and credits
 
-- Code: MIT.
+- **Code and docs:** [MIT + No Capture License, MITNC-1.1](LICENSE). It gives MIT-style rights to everyone except AI labs that meet its exclusion clause. This is a source-available licence, not OSI open source. (The "NC" stands for No Capture, not NonCommercial.)
+- **Data isn't covered by MITNC.** Each dataset stays under its upstream licence: the OSM-derived grid data under ODbL, and Ember under CC BY 4.0.
 - Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL. The derived grid dataset will be downloadable under the same licence.
 - Basemap from [OpenFreeMap](https://openfreemap.org) using the [OpenMapTiles](https://openmaptiles.org) schema.
 - Yearly generation data from [Ember](https://ember-energy.org), CC BY 4.0.

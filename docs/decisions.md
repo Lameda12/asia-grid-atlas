@@ -19,3 +19,5 @@ Routine decisions made without asking. Newest last.
 | 13 | 2026-12-29 | Annual fallback source: Ember yearly CSV (no key). | API needs a key; CSV is public, CC BY 4.0. |
 | 14 | 2026-12-29 | Singapore `Solar` series ignored. | It is byte-identical to `Demand` — a source defect. |
 | 15 | 2026-12-30 | Repo made public (approved); code licensed MIT; README written. | Needed for GitHub Pages. |
+| 16 | 2026-12-30 | Code licence switched from MIT to MITNC-1.1 (owner's request), text pinned to upstream tag v1.1, holder "Amadi". README states MITNC covers code/docs only; OSM-derived data stays ODbL (share-alike requires it), Ember stays CC BY 4.0. uk-grid-atlas MIT notice kept in THIRD_PARTY.md. | Owner decision; ODbL cannot be relicensed. |
+| 17 | 2026-12-30 | README preview image rendered from real extracts by `scripts/render_preview.py` (matplotlib, dev-only dependency). | Show progress honestly before the UI exists. |
